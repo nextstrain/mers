@@ -57,7 +57,7 @@ Key MERS-specific curation steps:
 
 - **Host standardization** ([`scripts/curate-mers-metadata.py`](./scripts/curate-mers-metadata.py)): Preserves the raw GenBank `host-name` in `host_species` while standardizing `host` into clean epidemiological groups (`Human`, `Camel`, `Bat`, `Llama`, `Sheep`, `Goat`, `Donkey`, `Bovidae`).
 - **Geolocation rules** ([`defaults/geolocation-rules.tsv`](./defaults/geolocation-rules.tsv)): Separates `West Asia` (Arabian Peninsula, Levant, Iraq, Iran, Turkey) from `East Asia`, `Southeast Asia`, `South Asia`, and `Central Asia`, fills missing region metadata for Jordan, and normalizes subnational locations in Saudi Arabia, Iraq, Iran, and France.
-- **Record annotations** ([`defaults/annotations.tsv`](./defaults/annotations.tsv)): Adds verified Jeddah, Saudi Arabia location metadata for the prototype `HCoV-EMC/2012` records (`NC_019843` and `JX869059`).
+- **Record annotations** ([`defaults/annotations.tsv`](./defaults/annotations.tsv)): Adds verified Jeddah, Saudi Arabia location metadata for `HCoV-EMC/2012` (`NC_019843`, `JX869059`) and overrides `region`/`country`/`division`/`location` for travel-associated cases to reflect **location of acquisition** (derived from GenBank `/note`, `/isolation_source`, and WHO/published outbreak reports), while preserving the original GenBank sampling country in `sampling_country`.
 
 ### Nextstrain automated workflow
 

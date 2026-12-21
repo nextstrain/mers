@@ -2,17 +2,14 @@ We gratefully acknowledge the authors, originating and submitting laboratories o
 
 Please note that although data generators have generously shared data in an open fashion, that does not mean there should be free license to publish on this data. Data generators should be cited where possible and collaborations should be sought in some circumstances. Please try to avoid scooping someone else's work. Reach out if uncertain.
 
-### Builds and methodology
+### Methodology
 
-This repository provides two phylogenetic builds for Middle East respiratory syndrome coronavirus (MERS-CoV), aligned to reference `NC_019843.3` (HCoV-EMC/2012):
-
-* **Full genome** (`nextstrain.org/mers/genome`): Near-complete MERS-CoV genomes (≥70% coverage of the 30.1 kb genome).
-* **Spike gene** (`nextstrain.org/mers/spike`): Spike (`S`, 4,062 bp) sequences (≥80% coverage), which incorporate additional partial-genome submissions beyond the full-genome dataset and provide focused resolution of spike evolution and receptor-binding domain substitutions.
+This build tracks Middle East respiratory syndrome coronavirus (MERS-CoV) full genomes (≥70% coverage of the 30,119 bp reference `NC_019843.3`, `HCoV-EMC/2012`).
 
 #### Interpretive caveats
 
-* **Recombination:** MERS-CoV undergoes frequent recombination within dromedary camel reservoirs. These initial builds infer a single phylogenetic tree per target without explicitly partitioning recombinant blocks; branch lengths and deep topologies should be interpreted with this in mind.
-* **Host and geographic reconstruction:** Ancestral host (`Camel` vs. `Human`) and geographic states (`region`, `country`) are currently estimated using discrete trait analysis (DTA / mugration in TreeTime). Because human cases are heavily oversampled relative to camel infections and humans act largely as a transient sink host, DTA can underestimate camel-to-human spillover frequency and misassign deep internal nodes to humans. Future iterations aim to incorporate structured coalescent host modeling following [Dudas et al. (2018)](https://bedford.io/pdfs/papers/dudas-mers-structure.pdf).
+* **Recombination:** MERS-CoV undergoes frequent recombination within dromedary camel reservoirs. This initial build infers a single full-genome phylogenetic tree without explicitly partitioning recombinant blocks; branch lengths and deep topologies should be interpreted with this in mind.
+* **Host and geographic reconstruction:** Ancestral host (`Camel` vs. `Human`) and geographic states (`region`, `country`) are currently estimated using discrete trait analysis (DTA / mugration in TreeTime). Travel-associated human cases are annotated by their location of acquisition (from GenBank `/note`, `/isolation_source`, and WHO/published outbreak reports), with the country of sampling preserved in `sampling_country`. Because human cases are heavily oversampled relative to camel infections and humans act largely as a transient sink host, DTA can underestimate camel-to-human spillover frequency and misassign deep internal nodes to humans. Future iterations aim to incorporate structured coalescent host modeling following [Dudas et al. (2018)](https://bedford.io/pdfs/papers/dudas-mers-structure.pdf).
 
 ### Curated data
 

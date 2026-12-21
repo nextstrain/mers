@@ -103,6 +103,7 @@ curate:
     'country',
     'division',
     'location',
+    'sampling_country',
     'length',
     'host',
     'host_species',

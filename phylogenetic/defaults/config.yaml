@@ -4,47 +4,14 @@ inputs:
     id_field: "accession"
     sequences: "s3://nextstrain-data/files/workflows/mers/sequences.fasta.zst"
 
-# Builds to produce (auspice/mers_<build>.json -> nextstrain.org/mers/<build>)
-builds:
-  - genome
-  - spike
-
-# Shared reference FASTA (NC_019843.3) for Nextclade full-genome alignment
-reference_fasta: "reference.fasta"
-
-# Shared config files
+# Config files
 exclude: "exclude.txt"
+reference: "reference.gb"
+reference_fasta: "reference.fasta"
 colors: "colors.tsv"
 lat_longs: "lat_longs.tsv"
 auspice_config: "auspice_config.json"
 description: "description.md"
-
-# Per-build parameters
-build_params:
-  genome:
-    title: "Genomic epidemiology of MERS-CoV (full genome)"
-    reference: "reference.gb"
-    clades: "clades_genome.tsv"
-    min_length: 20000
-    min_coverage: 0.70
-    max_divergence: 0.05
-    region_start: 0
-    region_end: 30119
-    mask_from_beginning: 100
-    mask_from_end: 100
-    clock_filter_iqd: 4
-  spike:
-    title: "Genomic epidemiology of MERS-CoV (spike gene)"
-    reference: "reference_spike.gb"
-    auspice_config: "auspice_config_spike.json"
-    min_length: 3200
-    min_coverage: 0.80
-    max_divergence: 0.05
-    region_start: 21455
-    region_end: 25517
-    mask_from_beginning: 0
-    mask_from_end: 0
-    clock_filter_iqd: 4
 
 filter:
   group_by:
@@ -53,6 +20,13 @@ filter:
     - year
   sequences_per_group: 60
   min_date: 2012
+  min_length: 20000
+
+qc:
+  min_coverage: 0.70
+  max_divergence: 0.05
+  mask_from_beginning: 100
+  mask_from_end: 100
 
 refine:
   root: "best"

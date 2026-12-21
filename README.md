@@ -2,13 +2,10 @@
 
 This repository contains two workflows for the analysis of Middle East respiratory syndrome coronavirus (MERS-CoV) data:
 
-- [`ingest/`](./ingest) - Download data from NCBI GenBank, clean and curate metadata (including host and geographic standardization), and upload to S3
-- [`phylogenetic/`](./phylogenetic) - Filter sequences, align to `NC_019843.3`, construct time-resolved phylogenies, infer ancestral host and geographic traits, and export Auspice datasets for visualization
+- [`ingest/`](./ingest) - Download data from NCBI GenBank, clean and curate metadata (including host standardization and travel-case location of acquisition), and upload to S3
+- [`phylogenetic/`](./phylogenetic) - Filter full genomes, align to `NC_019843.3`, construct a time-resolved phylogeny, infer ancestral host and geographic traits, and export for visualization
 
-Each folder contains a `README.md` with more information. The results of running both workflows are intended to be publicly visible at [nextstrain.org/mers](https://nextstrain.org/mers):
-
-- [nextstrain.org/mers/genome](https://nextstrain.org/mers/genome) — Full-genome phylogeny (`≥70%` coverage of `NC_019843.3`, 30,119 bp), annotated with MERS-CoV Clades A, B, C, C1, and C2
-- [nextstrain.org/mers/spike](https://nextstrain.org/mers/spike) — Spike (`S`) gene phylogeny (`≥80%` coverage of the 4,062 bp `S` coding sequence), incorporating additional spike-only GenBank submissions
+Each folder contains a `README.md` with more information. The results of running both workflows are publicly visible at [nextstrain.org/mers](https://nextstrain.org/mers).
 
 ## Installation
 
@@ -35,10 +32,10 @@ Or from a local clone of this repository:
 
 ## Planned modeling improvements
 
-This initial release builds a single maximum-likelihood / TreeTime phylogeny per target (`genome` and `spike`) with discrete trait analysis (DTA) for both geography (`region`, `country`) and host (`Camel`, `Human`). Two well-known biological features of MERS-CoV are prioritized for future iterations:
+This initial release builds a single full-genome maximum-likelihood / TreeTime phylogeny (`auspice/mers.json`) with discrete trait analysis (DTA) for both geography (`region`, `country`) and host (`Camel`, `Human`). Two well-known biological features of MERS-CoV are prioritized for future iterations:
 
 1. **Structured coalescent host dynamics ([Dudas et al. 2018](https://bedford.io/pdfs/papers/dudas-mers-structure.pdf)):** MERS-CoV circulates endemically in dromedary camels while humans act largely as transient dead-end hosts driven by repeated zoonotic spillover. Because human outbreaks are densely sampled relative to camel surveillance, symmetric DTA tends to misassign internal backbone nodes to humans and infer spurious `Human → Camel` jumps. Future iterations plan to replace or complement DTA with a structured coalescent model (e.g., MASCOT / BEAST2 integration following [`blab/mers-structure`](https://github.com/blab/mers-structure) and [`nextstrain/mers-beast-tutorial`](https://github.com/nextstrain/mers-beast-tutorial)).
-2. **Recombination:** MERS-CoV undergoes frequent recombination within camel reservoirs. Future work can explore recombination-aware partitioning or screening while maintaining full-genome and spike tracking.
+2. **Recombination:** MERS-CoV undergoes frequent recombination within camel reservoirs. Future work can explore recombination-aware partitioning or screening.
 
 ## Documentation
 

@@ -105,6 +105,9 @@ def main():
         record = json.loads(line)
         raw_host = record.get(args.host_species_field, "") or ""
         record[args.host_field] = standardize_host(raw_host)
+        # Preserve GenBank sampling country before annotations.tsv overrides
+        # region/country/division/location with location of acquisition for travel cases.
+        record["sampling_country"] = record.get("country", "") or ""
         if args.strain_field in record and record[args.strain_field]:
             record[args.strain_field] = clean_strain(record[args.strain_field])
         stdout.write(json.dumps(record) + "\n")

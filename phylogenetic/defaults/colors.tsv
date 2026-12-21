@@ -7,13 +7,6 @@ host	Goat	#10B981
 host	Donkey	#92400E
 host	Bovidae	#78716C
 
-clade_membership	A	#4C78A8
-clade_membership	B	#E45756
-clade_membership	C	#54A24B
-clade_membership	C1	#72B7B2
-clade_membership	C2	#2E7D32
-clade_membership	unassigned	#999999
-
 region	West Asia	#D95F02
 region	Africa	#7570B3
 region	East Asia	#1B9E77
@@ -62,3 +55,43 @@ country	Italy	#5499C7
 country	Switzerland	#7FB3D5
 country	Russia	#1B4F72
 country	USA	#E7298A
+
+sampling_country	Saudi Arabia	#D95F02
+sampling_country	United Arab Emirates	#E67E22
+sampling_country	Jordan	#F39C12
+sampling_country	Oman	#E74C3C
+sampling_country	Qatar	#C0392B
+sampling_country	Kuwait	#B7410E
+sampling_country	Bahrain	#DC7633
+sampling_country	Iraq	#D35400
+sampling_country	Iran	#A04000
+sampling_country	Yemen	#E59866
+sampling_country	Turkey	#CA6F1E
+sampling_country	Egypt	#6C5CE7
+sampling_country	Ethiopia	#4834D4
+sampling_country	Kenya	#341F97
+sampling_country	Nigeria	#8E44AD
+sampling_country	Burkina Faso	#9B59B6
+sampling_country	Morocco	#A29BFE
+sampling_country	Tunisia	#7D3C98
+sampling_country	Sudan	#5B2C6F
+sampling_country	Djibouti	#6C3483
+sampling_country	Uganda	#512E5F
+sampling_country	South Africa	#4A235A
+sampling_country	South Korea	#16A085
+sampling_country	China	#1ABC9C
+sampling_country	Taiwan	#48C9B0
+sampling_country	Thailand	#27AE60
+sampling_country	Malaysia	#2ECC71
+sampling_country	Philippines	#58D68D
+sampling_country	Pakistan	#F1C40F
+sampling_country	Kazakhstan	#B7950B
+sampling_country	United Kingdom	#2980B9
+sampling_country	France	#3498DB
+sampling_country	Netherlands	#5DADE2
+sampling_country	Greece	#1F618D
+sampling_country	Spain	#2E86C1
+sampling_country	Italy	#5499C7
+sampling_country	Switzerland	#7FB3D5
+sampling_country	Russia	#1B4F72
+sampling_country	USA	#E7298A

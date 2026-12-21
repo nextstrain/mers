@@ -1,37 +1,30 @@
 """
-This part of the workflow prepares sequences for constructing the phylogenetic tree
-for each build target (e.g. `genome` and `spike`).
+This part of the workflow prepares sequences for constructing the phylogenetic tree.
 
 REQUIRED INPUTS:
 
-    metadata    = results/metadata.tsv
-    sequences   = results/sequences.fasta
-    reference   = defaults/reference.fasta (NC_019843.3)
+    metadata        = results/metadata.tsv
+    sequences       = results/sequences.fasta
+    reference_fasta = defaults/reference.fasta (NC_019843.3)
 
 OUTPUTS:
 
-    prepared_sequences = results/{build}/aligned.fasta
+    prepared_sequences = results/aligned.fasta
 
-Steps per build:
+Steps:
     1. prefilter: exclude known problematic/duplicate accessions, require valid
-       date >= min_date and minimum raw sequence length for the target.
+       date >= min_date and minimum raw sequence length.
     2. align: align candidate sequences against NC_019843.3 with Nextclade.
-    3. extract_and_qc: slice the target region (full genome or spike gene),
-       mask terminal UTR sites if configured, and enforce minimum non-ambiguous
-       coverage and maximum nucleotide divergence vs NC_019843.3 (automatically
-       excluding divergent bat merbecoviruses or synthetic constructs).
-    4. subsample: subsample QC-passing aligned sequences per group (e.g.
-       country/year/month) with `augur filter`.
+    3. qc_alignment: mask terminal UTR sites and enforce minimum non-ambiguous
+       genome coverage and maximum nucleotide divergence vs NC_019843.3
+       (automatically excluding divergent bat merbecoviruses or synthetic constructs).
+    4. subsample: subsample QC-passing aligned sequences per group with `augur filter`.
 """
-
-
-def get_build_param(wildcards, key, default=None):
-    return config["build_params"][wildcards.build].get(key, default)
 
 
 rule prefilter:
     """
-    Pre-filtering sequences for build `{wildcards.build}`:
+    Pre-filtering sequences to
       - from {params.min_date} onwards
       - excluding accessions in {input.exclude}
       - minimum raw sequence length of {params.min_length} bp
@@ -41,14 +34,14 @@ rule prefilter:
         metadata = "results/metadata.tsv",
         exclude = resolve_config_path(config["exclude"]),
     output:
-        sequences = temp("results/{build}/prefiltered.fasta"),
+        sequences = temp("results/prefiltered.fasta"),
     params:
         min_date = config["filter"]["min_date"],
-        min_length = lambda w: get_build_param(w, "min_length"),
+        min_length = config["filter"]["min_length"],
     log:
-        "logs/{build}/prefilter.txt",
+        "logs/prefilter.txt",
     benchmark:
-        "benchmarks/{build}/prefilter.txt"
+        "benchmarks/prefilter.txt"
     shell:
         r"""
         exec &> >(tee {log:q})
@@ -66,18 +59,18 @@ rule prefilter:
 
 rule align:
     """
-    Aligning candidate sequences for `{wildcards.build}` to NC_019843.3 using Nextclade
+    Aligning candidate sequences to NC_019843.3 using Nextclade
     """
     input:
-        sequences = "results/{build}/prefiltered.fasta",
+        sequences = "results/prefiltered.fasta",
         reference = resolve_config_path(config["reference_fasta"]),
     output:
-        alignment = temp("results/{build}/nextclade_aligned.fasta"),
-        tsv = "results/{build}/nextclade.tsv",
+        alignment = temp("results/nextclade_aligned.fasta"),
+        tsv = "results/nextclade.tsv",
     log:
-        "logs/{build}/align.txt",
+        "logs/align.txt",
     benchmark:
-        "benchmarks/{build}/align.txt"
+        "benchmarks/align.txt"
     threads: 8
     shell:
         r"""
@@ -92,27 +85,25 @@ rule align:
         """
 
 
-rule extract_and_qc:
+rule qc_alignment:
     """
-    Extracting target region ({params.region_start}..{params.region_end}) and applying
-    coverage (>={params.min_coverage}) and divergence (<={params.max_divergence}) QC for `{wildcards.build}`
+    Masking terminal UTR sites and applying coverage (>={params.min_coverage}) and
+    divergence (<={params.max_divergence}) QC against NC_019843.3
     """
     input:
-        alignment = "results/{build}/nextclade_aligned.fasta",
+        alignment = "results/nextclade_aligned.fasta",
         reference = resolve_config_path(config["reference_fasta"]),
     output:
-        alignment = temp("results/{build}/qc_aligned.fasta"),
+        alignment = temp("results/qc_aligned.fasta"),
     params:
-        region_start = lambda w: get_build_param(w, "region_start", 0),
-        region_end = lambda w: get_build_param(w, "region_end"),
-        min_coverage = lambda w: get_build_param(w, "min_coverage", 0.7),
-        max_divergence = lambda w: get_build_param(w, "max_divergence", 0.05),
-        mask_from_beginning = lambda w: get_build_param(w, "mask_from_beginning", 0),
-        mask_from_end = lambda w: get_build_param(w, "mask_from_end", 0),
+        min_coverage = config["qc"]["min_coverage"],
+        max_divergence = config["qc"]["max_divergence"],
+        mask_from_beginning = config["qc"]["mask_from_beginning"],
+        mask_from_end = config["qc"]["mask_from_end"],
     log:
-        "logs/{build}/extract_and_qc.txt",
+        "logs/qc_alignment.txt",
     benchmark:
-        "benchmarks/{build}/extract_and_qc.txt"
+        "benchmarks/qc_alignment.txt"
     shell:
         r"""
         exec &> >(tee {log:q})
@@ -121,8 +112,6 @@ rule extract_and_qc:
             --alignment {input.alignment:q} \
             --reference {input.reference:q} \
             --output {output.alignment:q} \
-            --region-start {params.region_start:q} \
-            --region-end {params.region_end:q} \
             --min-coverage {params.min_coverage:q} \
             --max-divergence {params.max_divergence:q} \
             --mask-from-beginning {params.mask_from_beginning:q} \
@@ -132,21 +121,21 @@ rule extract_and_qc:
 
 rule subsample:
     """
-    Subsampling QC-passing `{wildcards.build}` alignment to
+    Subsampling QC-passing alignment to
       - {params.sequences_per_group} sequence(s) per {params.group_by!s}
     """
     input:
-        sequences = "results/{build}/qc_aligned.fasta",
+        sequences = "results/qc_aligned.fasta",
         metadata = "results/metadata.tsv",
     output:
-        alignment = "results/{build}/aligned.fasta",
+        alignment = "results/aligned.fasta",
     params:
         group_by = as_list(config["filter"]["group_by"]),
         sequences_per_group = config["filter"]["sequences_per_group"],
     log:
-        "logs/{build}/subsample.txt",
+        "logs/subsample.txt",
     benchmark:
-        "benchmarks/{build}/subsample.txt"
+        "benchmarks/subsample.txt"
     shell:
         r"""
         exec &> >(tee {log:q})

@@ -27,13 +27,13 @@
       "type": "categorical"
     },
     {
-      "key": "clade_membership",
-      "title": "Clade",
+      "key": "division",
+      "title": "Division",
       "type": "categorical"
     },
     {
-      "key": "division",
-      "title": "Division",
+      "key": "sampling_country",
+      "title": "Sampling country",
       "type": "categorical"
     },
     {
@@ -74,8 +74,8 @@
     "host",
     "country",
     "region",
-    "clade_membership",
     "division",
+    "sampling_country",
     "host_species",
     "author"
   ],
