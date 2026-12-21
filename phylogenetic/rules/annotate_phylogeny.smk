@@ -15,7 +15,8 @@ This part of the workflow includes:
 
     - augur ancestral
     - augur translate
-    - augur traits (discrete trait analysis for geography and host)
+    - augur traits (discrete trait analysis for geography)
+    - fixed-tree unidirectional structured coalescent (MASCOT ODEs for Camel → Human host reconstruction)
 
 See Augur's usage docs for these commands for more details.
 """
@@ -119,6 +120,39 @@ rule traits:
             --confidence \
             {params.branch_labels:q} {params.branch_confidence:q} \
             --sampling-bias-correction {params.sampling_bias_correction:q}
+        """
+
+
+rule host_traits:
+    """Inferring ancestral host states and Camel → Human spillovers via fixed-tree unidirectional MASCOT"""
+    input:
+        tree = "results/tree.nwk",
+        branch_lengths = "results/branch_lengths.json",
+        metadata = "results/metadata.tsv",
+        clusters = "results/clusters.tsv",
+    output:
+        node_data = "results/host_traits.json",
+    params:
+        branch_labels = conditional("--branch-labels", config.get("host_traits", {}).get("branch_labels", True)),
+        branch_confidence = conditional("--branch-confidence", config.get("host_traits", {}).get("branch_confidence", False)),
+        min_dt = config.get("host_traits", {}).get("min_dt", 0.001),
+    log:
+        "logs/host_traits.txt",
+    benchmark:
+        "benchmarks/host_traits.txt"
+    shell:
+        r"""
+        exec &> >(tee {log:q})
+
+        python3 {workflow.basedir}/scripts/infer_host_structured_coalescent.py \
+            --tree {input.tree:q} \
+            --branch-lengths {input.branch_lengths:q} \
+            --metadata {input.metadata:q} \
+            --metadata-id-columns id \
+            --clusters {input.clusters:q} \
+            --min-dt {params.min_dt:q} \
+            {params.branch_labels:q} {params.branch_confidence:q} \
+            --output {output.node_data:q}
         """
 
 

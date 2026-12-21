@@ -69,11 +69,13 @@ def hide_basal_branches(
     if len(children) <= 1:
         return data
 
-    # Hide basal root vertical connector and clear spurious root geo/host states
+    # Hide basal root vertical connector and clear spurious root geo/host states & labels
     root_attrs = root.setdefault("node_attrs", {})
     root_attrs["hidden"] = "always"
     for trait in ("country", "region", "division", "location", "host"):
         root_attrs.pop(trait, None)
+    if "branch_attrs" in root and "labels" in root["branch_attrs"]:
+        root["branch_attrs"].pop("labels", None)
 
     new_children = []
     visible_dates = []

@@ -42,13 +42,17 @@ traits:
   columns:
     - region
     - country
-    - host
   sampling_bias_correction: 3
   # branch_labels [optional] columns to annotate as branch labels when their inferred value changes across the tree
   branch_labels:
-    - host
     - region
   # branch_confidence [optional] minimum confidence of inferred state changes to be considered as branch labels
+
+host_traits:
+  branch_labels: true
+  min_dt: 0.001
+  jump_timing: "t_map50"
+  jump_min_segment_years: 0.01
 
 clusters:
   max_long_4g: 0.01

@@ -23,6 +23,7 @@ rule export:
         metadata = "results/metadata.tsv",
         branch_lengths = "results/branch_lengths.json",
         traits = "results/traits.json",
+        host_traits = "results/host_traits.json",
         nt_muts = "results/nt_muts.json",
         aa_muts = "results/aa_muts.json",
         clusters = "results/clusters.json",
@@ -44,7 +45,7 @@ rule export:
             --tree {input.tree:q} \
             --metadata {input.metadata:q} \
             --metadata-id-columns id \
-            --node-data {input.branch_lengths:q} {input.traits:q} {input.nt_muts:q} {input.aa_muts:q} {input.clusters:q} \
+            --node-data {input.branch_lengths:q} {input.traits:q} {input.host_traits:q} {input.nt_muts:q} {input.aa_muts:q} {input.clusters:q} \
             --colors {input.colors:q} \
             --lat-longs {input.lat_longs:q} \
             --auspice-config {input.auspice_config:q} \
@@ -54,10 +55,35 @@ rule export:
         """
 
 
+rule insert_host_jump_nodes:
+    """Inserting unary Camel → Human spillover transition nodes at exact continuous-time MAP crossover (t_map50)"""
+    input:
+        auspice_json = "results/mers_raw.json",
+        host_traits = "results/host_traits.json",
+    output:
+        auspice_json = "results/mers_jumps.json",
+    params:
+        timing_key = config.get("host_traits", {}).get("jump_timing", "t_map50"),
+        min_segment_years = config.get("host_traits", {}).get("jump_min_segment_years", 0.01),
+    log:
+        "logs/insert_host_jump_nodes.txt",
+    shell:
+        r"""
+        exec &> >(tee {log:q})
+
+        python3 {workflow.basedir}/scripts/insert_host_jump_nodes.py \
+            --input {input.auspice_json:q} \
+            --host-traits {input.host_traits:q} \
+            --timing-key {params.timing_key:q} \
+            --min-segment-years {params.min_segment_years:q} \
+            --output {output.auspice_json:q}
+        """
+
+
 rule hide_basal_branches:
     """Hiding basal polytomy branches connecting independent non-recombining clusters"""
     input:
-        auspice_json = "results/mers_raw.json",
+        auspice_json = "results/mers_jumps.json",
     output:
         auspice_json = "auspice/mers.json",
     log:
