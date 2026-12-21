@@ -34,10 +34,8 @@ KC667074	region	West Asia
 KC667074	country	Qatar
 KC667074	division	
 
-# United Kingdom 2013 index traveler (England/2/2013; traveled to Saudi Arabia and Pakistan; HPA 2013)
-# Secondary UK household contacts KM210278 (England/3/2013) and KM210277 (England/4/2013) remain United Kingdom.
-KM015348	region	West Asia
-KM015348	country	Saudi Arabia
+# United Kingdom 2013 household cluster (England/2/2013 index traveler KM015348 + secondary contacts KM210278, KM210277)
+# Left as United Kingdom: KM015348 sits in a polytomy with its two UK contacts, so overriding it to Saudi Arabia creates a spurious Europe → West Asia back-migration.
 
 # United Kingdom 2018 traveler from Saudi Arabia
 # MH822886 GenBank /note="traveler from KSA"
@@ -52,12 +50,12 @@ KJ361500	region	West Asia
 KJ361500	country	United Arab Emirates
 
 # France Nov/Dec 2025 tour-group travelers returning from the Arabian Peninsula (WHO DON Dec 2025; no secondary cases in France)
-# Specific Arabian Peninsula country was not disclosed; region is set to West Asia and country cleared for DTA inference.
+# Specific Arabian Peninsula country was not disclosed; region is set to West Asia and country set to `?` so augur traits treats it as missing.
 PX660034	region	West Asia
-PX660034	country	
+PX660034	country	?
 PX660034	division	
 PZ397813	region	West Asia
-PZ397813	country	
+PZ397813	country	?
 
 # Greece 2014 traveler from Saudi Arabia
 # KJ782549 & KJ782550 GenBank /note="patient residing in Saudi Arabia and returning to Greece"
@@ -82,12 +80,8 @@ KT002193	country	South Korea
 KT003528	country	South Korea
 KT003529	country	South Korea
 
-# South Korea 2015 index case (KOR/KNIH/001_05_2015; traveled to Bahrain, UAE, Saudi Arabia, and Qatar; WHO/KCDC 2015)
-# Exact Gulf country of acquisition was unconfirmed; secondary cases (KT029139 onward) were acquired in South Korea.
-KT326819	region	West Asia
-KT326819	country	
-KT182958	region	West Asia
-KT182958	country	
+# South Korea 2015 index case (KT326819 / KT182958, KOR/KNIH/001_05_2015)
+# Left as South Korea: phylogenetically nested inside the South Korea clade (sister to patient #2 KT029139), so overriding it to West Asia creates a spurious East Asia → West Asia back-migration.
 
 # South Korea 2018 traveler returning from Kuwait (KOR/KCDC/001_2018; WHO DON Sept 2018; Park et al. EID 2019)
 MK129253	region	West Asia

@@ -83,7 +83,7 @@ rule format_ncbi_datasets_ndjson:
         ncbi_dataset_sequences="data/ncbi_dataset_sequences.fasta",
         ncbi_dataset_tsv="data/ncbi_dataset_report.tsv",
     output:
-        ndjson="data/ncbi.ndjson",
+        ndjson=temp("data/ncbi_primary.ndjson"),
     benchmark:
         "benchmarks/format_ncbi_datasets_ndjson.txt"
     log:
@@ -100,4 +100,27 @@ rule format_ncbi_datasets_ndjson:
             --unmatched-reporting warn \
             --duplicate-reporting warn \
             > {output.ndjson:q}
+        """
+
+
+rule append_supplemental_genbank:
+    input:
+        primary_ndjson="data/ncbi_primary.ndjson",
+    output:
+        ndjson="data/ncbi.ndjson",
+    params:
+        accessions=config.get("supplemental_genbank_accessions", []),
+    retries: 3
+    benchmark:
+        "benchmarks/append_supplemental_genbank.txt"
+    log:
+        "logs/append_supplemental_genbank.txt",
+    shell:
+        r"""
+        exec &> >(tee {log:q})
+
+        python3 {workflow.basedir:q}/scripts/fetch-supplemental-genbank.py \
+            --primary-ndjson {input.primary_ndjson:q} \
+            --accessions {params.accessions:q} \
+            --output-ndjson {output.ndjson:q}
         """

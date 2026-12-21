@@ -4,8 +4,15 @@
 # Define optional config parameters with their default values here so that users
 # do not have to dig through the workflows to figure out the default values.
 
-# Required to fetch from NCBI Datasets (Middle East respiratory syndrome-related coronavirus)
-ncbi_taxon_id: "1335626"
+# Required to fetch from NCBI Datasets (Betacoronavirus cameli; ICTV species taxid containing 1335626)
+ncbi_taxon_id: "3433633"
+
+# Published GenBank records currently marked suppressed in NCBI search (omitted by
+# `datasets download virus genome taxon`) but directly retrievable via EFetch / ENA.
+# Automatically deduplicated once NCBI lifts suppression.
+#   - PZ439299.1: MERS-CoV/Camel/Kazakhstan/12/2025 complete genome (Kydyrmanov et al., EID 2026;32(11):1907-1912)
+supplemental_genbank_accessions:
+  - "PZ439299.1"
 
 # The list of NCBI Datasets fields to include from NCBI Datasets output.
 # These need to be the mnemonics of the NCBI Datasets fields, see docs for full list of fields:
