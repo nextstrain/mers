@@ -1,0 +1,64 @@
+host	Camel	#D97706
+host	Human	#2563EB
+host	Bat	#6B7280
+host	Llama	#9333EA
+host	Sheep	#059669
+host	Goat	#10B981
+host	Donkey	#92400E
+host	Bovidae	#78716C
+
+clade_membership	A	#4C78A8
+clade_membership	B	#E45756
+clade_membership	C	#54A24B
+clade_membership	C1	#72B7B2
+clade_membership	C2	#2E7D32
+clade_membership	unassigned	#999999
+
+region	West Asia	#D95F02
+region	Africa	#7570B3
+region	East Asia	#1B9E77
+region	Southeast Asia	#66A61E
+region	South Asia	#E6AB02
+region	Central Asia	#A6761D
+region	Europe	#386CB0
+region	North America	#E7298A
+
+country	Saudi Arabia	#D95F02
+country	United Arab Emirates	#E67E22
+country	Jordan	#F39C12
+country	Oman	#E74C3C
+country	Qatar	#C0392B
+country	Kuwait	#B7410E
+country	Bahrain	#DC7633
+country	Iraq	#D35400
+country	Iran	#A04000
+country	Yemen	#E59866
+country	Turkey	#CA6F1E
+country	Egypt	#6C5CE7
+country	Ethiopia	#4834D4
+country	Kenya	#341F97
+country	Nigeria	#8E44AD
+country	Burkina Faso	#9B59B6
+country	Morocco	#A29BFE
+country	Tunisia	#7D3C98
+country	Sudan	#5B2C6F
+country	Djibouti	#6C3483
+country	Uganda	#512E5F
+country	South Africa	#4A235A
+country	South Korea	#16A085
+country	China	#1ABC9C
+country	Taiwan	#48C9B0
+country	Thailand	#27AE60
+country	Malaysia	#2ECC71
+country	Philippines	#58D68D
+country	Pakistan	#F1C40F
+country	Kazakhstan	#B7950B
+country	United Kingdom	#2980B9
+country	France	#3498DB
+country	Netherlands	#5DADE2
+country	Greece	#1F618D
+country	Spain	#2E86C1
+country	Italy	#5499C7
+country	Switzerland	#7FB3D5
+country	Russia	#1B4F72
+country	USA	#E7298A

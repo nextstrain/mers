@@ -1,0 +1,5 @@
+# Currently, the CI runs the default ingest workflow.
+
+# Snakemake requires at least one top level key in a config file, so including
+# a bogus key here that should not be used anywhere in the Snakemake workflow.
+bogus_ci_config: "bogus_ci_config"

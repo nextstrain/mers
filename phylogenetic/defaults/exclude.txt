@@ -1,0 +1,77 @@
+# RefSeq duplicates of GenBank submissions
+NC_019843 # RefSeq duplicate of JX869059 (HCoV-EMC/2012)
+NC_038294 # RefSeq duplicate of KC164505 (Betacoronavirus England 1 / H123990006)
+
+# Divergent bat MERS-like merbecoviruses uploaded under NCBI taxon 1335626 (>13% nt divergence)
+KC869678 # NeoCoV (Laephotis capensis bat merbecovirus, South Africa)
+MF593268 # NeoCoV (Laephotis capensis bat merbecovirus, South Africa)
+KJ473821 # BtVs-BetaCoV/SC2013 (Vespertilio sinensis bat merbecovirus)
+MG021451 # NL13845 (bat merbecovirus, China)
+MG021452 # NL140422 (bat merbecovirus, China)
+MG987420 # NL13892 (bat merbecovirus, China)
+MG987421 # NL140455 (bat merbecovirus, China)
+MG596802 # Bat-CoV/H.savii/Italy/206645-40/2011 (bat merbecovirus)
+MG596803 # Bat-CoV/P.khulii/Italy/206645-63/2011 (bat merbecovirus)
+MT818221 # BatCoV/V.murinus/Switzerland/2019 (bat merbecovirus)
+ON325306 # Bat-CoV/P.nathusii/Russia/MOW15-22/2015 (bat merbecovirus)
+ON325307 # BatCoV/V.murinus/Switzerland/2020 (bat merbecovirus)
+ON325308 # BatCoV/V.murinus/Switzerland/2021 (bat merbecovirus)
+ON378807 # BatCoV_B20-180 (Rhinolophus ferrumequinum bat merbecovirus, South Korea)
+OQ297692 # GZ/L165.18/2022 (Ia io bat merbecovirus, China)
+
+# Laboratory clones, passaged/adapted strains, reference stocks, and patents
+PP928422 # MBC132 (England-1 laboratory stock sequenced in Spain in 2020)
+MT576585 # MA_30 (mouse-adapted HCoV-EMC/2012)
+MT361640 # mutant recombinant lab clone
+MN507638 # llama-passaged-Qatar15 (experimental passage)
+OK572975 # FDAARGOS lab reference stock
+OK572976 # FDAARGOS lab reference stock
+OK572989 # FDAARGOS lab reference stock
+OK573213 # FDAARGOS lab reference stock (EMC/2012)
+PG332753 # patent sequence
+LP963762 # patent sequence
+
+# Duplicate submissions of the same isolate/specimen (keeping primary/higher-completeness record)
+KJ614529 # duplicate of KC776174 (Jordan-N3/2012) missing date/country/host
+OK094446 # duplicate of OK094448 (Camel/Kenya/M23C07/2019) missing metadata
+OK094447 # duplicate of OK094452 (Camel/Kenya/M23C14/2019) missing metadata
+OK094451 # duplicate of OK094450 (Camel/Kenya/M23C06/2019) missing metadata
+OK094454 # duplicate of OK094453 (Camel/Kenya/M23C15/2019) missing metadata
+KT003530 # spike-only duplicate of KT006149 (ChinaGD01)
+KT036372 # duplicate of KT006149 (ChinaGD01)
+KT036373 # culture variant duplicate of KT006149 (ChinaGD01)
+KT036374 # culture variant duplicate of KT006149 (ChinaGD01)
+MT387202 # duplicate of KT029139 (KNIH/002_05_2015)
+MK796425 # duplicate of KT029139 (KNIH/002_05_2015)
+KP223131 # duplicate of KJ829365 (Florida/USA-2_Saudi Arabia_2014)
+KJ361500 # Sanger duplicate of KJ361499 (FRA1_1627-2013)
+KJ361502 # duplicate of KJ361501 (FRA2_130569-2013)
+KJ361503 # culture isolate duplicate of KJ361501 (FRA2_130569-2013)
+KT805992 # spike-only duplicate of KY688119 (Hu/Aseer-KSA-Rs924/2015)
+KT806046 # duplicate of KY688120 (Hu/Hufuf-KSA-11002/2015)
+KT805989 # spike-only duplicate of KY688123 (Hu/Hufuf-KSA-11150/2015)
+KT806024 # spike-only duplicate of KY688124 (Hu/Hufuf-KSA-11401/2015)
+KT806025 # spike-only duplicate of KY688121 (Hu/Hufuf-KSA-11442/2015)
+KT806031 # spike-only duplicate of KY688122 (Hu/Hufuf-KSA-11767/2015)
+KT806048 # duplicate of KY688118 (Hu/Khobar-KSA-6736/2015)
+MK462243 # duplicate of MN723542 (Hu/Jeddah-KSA-173RS1101/2017)
+MK462246 # duplicate of MN723543 (Hu/Jeddah-KSA-173RS1570/2017)
+MK462253 # duplicate of MN723544 (Hu/Riyadh-KSA-18013832/2018)
+KT861628 # duplicate of MK039552 (Hu/Jordan-201440011123/2014)
+MK052676 # duplicate of MK039553 (Hu/Jordan-201440011858/2014)
+MG757598 # duplicate of MH029552 (Hu/Riyadh-KSA-008D3N/2015)
+MG520075 # duplicate of MG546330 (Hu/Riyadh-KSA-023D1N/2015)
+MG520076 # duplicate of MG546331 (Hu/Riyadh-KSA-023D3N/2015)
+KT026455 # duplicate of KT026453 (Hu/Riyadh_KSA_2959_2015)
+KT026456 # duplicate of KT026454 (Hu/Riyadh_KSA_4050_2015)
+MH978888 # spike-only duplicate of MK129253 (MERS-CoV/KOR/KCDC/001_2018-TSVi)
+KT182958 # spike-only duplicate of KT326819 (MERS-CoV/KOR/KNIH/001_05_2015)
+OP906306 # duplicate of KJ477103 (NRCE-HKU270)
+KU201953 # duplicate of KU201959 (Nigeria-HKU004)
+
+# Misdated GenBank records (verified by strain year, phylogeny, and molecular clock residuals)
+PP504665 # misdated as 2014-02-27 in GenBank (strain Camel/Ethiopia/HKU-CAC12323/2023 and divergence indicate 2023)
+MG366880 # misdated as 2015-06-02 in GenBank (strain Hu/Riyadh-KSA-7436/2017 and phylogeny indicate June 2017)
+MG366881 # misdated as 2015-06-07 in GenBank (strain Hu/Riyadh-KSA-8677/2017 and phylogeny indicate June 2017)
+MG366882 # misdated as 2015-06-07 in GenBank (strain Hu/Riyadh-KSA-8683/2017 and phylogeny indicate June 2017)
+MG366883 # misdated as 2015-06-15 in GenBank (strain Hu/Riyadh-KSA-10024/2017 and phylogeny indicate June 2017)

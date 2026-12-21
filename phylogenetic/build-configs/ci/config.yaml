@@ -1,0 +1,5 @@
+inputs:
+  - name: ncbi
+    metadata: "example_data/metadata.tsv"
+    id_field: "accession"
+    sequences: "example_data/sequences.fasta"

@@ -1,0 +1,60 @@
+# MERS-CoV local geolocation rules (applied after Augur's built-in geolocation rules).
+# Format: <region>/<country>/<division>/<location><TAB><region>/<country>/<division>/<location>
+
+# Clean invalid or placeholder locations
+*/Missing/*/*	///
+*/France/Europe/*	Europe/France//
+
+# Normalize Saudi Arabia divisions and towns
+*/Saudi Arabia/Al Riyadh/*	West Asia/Saudi Arabia/Riyadh/*
+*/Saudi Arabia/Jeddah/*	West Asia/Saudi Arabia/Mecca/Jeddah
+*/Saudi Arabia/Al Duwadimi/*	West Asia/Saudi Arabia/Riyadh/Al Duwadimi
+*/Saudi Arabia/Al Quwayiyah/*	West Asia/Saudi Arabia/Riyadh/Al Quwayiyah
+*/Saudi Arabia/Sajir/*	West Asia/Saudi Arabia/Riyadh/Sajir
+*/Saudi Arabia/Shaqra/*	West Asia/Saudi Arabia/Riyadh/Shaqra
+*/Saudi Arabia/Dammam/*	West Asia/Saudi Arabia/Eastern Province SA/Dammam
+
+# Normalize Iraq and Iran subnational locations
+*/Iraq/Wasit/Boarders	West Asia/Iraq/Wasit/
+*/Iraq/Wasit, Boarders/*	West Asia/Iraq/Wasit/
+*/Iraq/Wasit_Boarders/*	West Asia/Iraq/Wasit/
+*/Iraq/Wasit,Boarders/*	West Asia/Iraq/Wasit/
+*/Iran/Zahedan/*	West Asia/Iran/Sistan and Baluchestan/Zahedan
+
+# Separate West Asia (Arabian Peninsula, Levant, Iraq, Iran, Turkey) from East/Southeast/South/Central Asia
+# so regional DTA distinguishes the endemic Arabian Peninsula reservoir from travel exports (e.g. South Korea 2015).
+# Also fills missing region for Jordan.
+*/Bahrain/*/*	West Asia/Bahrain/*/*
+*/Iran/*/*	West Asia/Iran/*/*
+*/Iraq/*/*	West Asia/Iraq/*/*
+*/Israel/*/*	West Asia/Israel/*/*
+*/Jordan/*/*	West Asia/Jordan/*/*
+*/Kuwait/*/*	West Asia/Kuwait/*/*
+*/Lebanon/*/*	West Asia/Lebanon/*/*
+*/Oman/*/*	West Asia/Oman/*/*
+*/Palestine/*/*	West Asia/Palestine/*/*
+*/Qatar/*/*	West Asia/Qatar/*/*
+*/Saudi Arabia/*/*	West Asia/Saudi Arabia/*/*
+*/Syria/*/*	West Asia/Syria/*/*
+*/Turkey/*/*	West Asia/Turkey/*/*
+*/United Arab Emirates/*/*	West Asia/United Arab Emirates/*/*
+*/Yemen/*/*	West Asia/Yemen/*/*
+
+*/China/*/*	East Asia/China/*/*
+*/Hong Kong/*/*	East Asia/Hong Kong/*/*
+*/Japan/*/*	East Asia/Japan/*/*
+*/South Korea/*/*	East Asia/South Korea/*/*
+*/Taiwan/*/*	East Asia/Taiwan/*/*
+
+*/Indonesia/*/*	Southeast Asia/Indonesia/*/*
+*/Malaysia/*/*	Southeast Asia/Malaysia/*/*
+*/Philippines/*/*	Southeast Asia/Philippines/*/*
+*/Singapore/*/*	Southeast Asia/Singapore/*/*
+*/Thailand/*/*	Southeast Asia/Thailand/*/*
+*/Vietnam/*/*	Southeast Asia/Vietnam/*/*
+
+*/Bangladesh/*/*	South Asia/Bangladesh/*/*
+*/India/*/*	South Asia/India/*/*
+*/Pakistan/*/*	South Asia/Pakistan/*/*
+
+*/Kazakhstan/*/*	Central Asia/Kazakhstan/*/*

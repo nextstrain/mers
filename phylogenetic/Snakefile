@@ -1,0 +1,63 @@
+from snakemake.utils import min_version
+
+# Minimum Snakemake version needed for the storage plugins used in remote_files.smk
+min_version("8.0.0")
+
+from packaging import version
+from augur.__version__ import __version__ as augur_version
+import sys
+
+min_augur_version = "34.0.0"
+if version.parse(augur_version) < version.parse(min_augur_version):
+    print("This pipeline needs a newer version of augur than you currently have...")
+    print(f"Current augur version: {augur_version}. Minimum required: {min_augur_version}")
+    sys.exit(1)
+
+# Utility functions shared across all workflows.
+include: "../shared/vendored/snakemake/config.smk"
+
+
+# Use default configuration values. Extend with Snakemake's --configfile/--config options.
+configfile: os.path.join(workflow.basedir, "defaults/config.yaml")
+
+# Use custom configuration from analysis directory (i.e. working dir), if any.
+if os.path.exists("config.yaml"):
+    configfile: "config.yaml"
+
+
+rule all:
+    input:
+        auspice_json = expand("auspice/mers_{build}.json", build=config["builds"])
+
+
+include: "rules/config.smk"
+include: "../shared/vendored/snakemake/remote_files.smk"
+include: "rules/merge_inputs.smk"
+include: "rules/prepare_sequences.smk"
+include: "rules/construct_phylogeny.smk"
+include: "rules/annotate_phylogeny.smk"
+include: "rules/export.smk"
+
+# Include custom rules defined in the config.
+if "custom_rules" in config:
+    for rule_file in config["custom_rules"]:
+        # Relative custom rule paths in the config are relative to the analysis
+        # directory (i.e. the current working directory, or workdir, usually
+        # given by --directory), but the "include" directive treats relative
+        # paths as relative to the workflow (e.g. workflow.current_basedir).
+        # Convert to an absolute path based on the analysis/current directory
+        # to avoid this mismatch of expectations.
+        include: os.path.join(os.getcwd(), rule_file)
+
+
+rule clean:
+    """Removing directories: {params}"""
+    params:
+        "data/metadata.tsv* ",
+        "data/sequences.fasta* ",
+        "data/metadata_all.tsv ",
+        "data/sequences_all.fasta ",
+        "results ",
+        "auspice"
+    shell:
+        "rm -rfv {params}"
