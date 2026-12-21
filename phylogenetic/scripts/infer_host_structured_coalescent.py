@@ -69,6 +69,7 @@ def build_subtree_struct(
     tip_hosts: dict[str, str | None],
     tip_clusters: dict[str, str],
     min_dt: float = 1e-3,
+    basal_root_date: float | None = None,
 ) -> dict:
     """Flatten a Bio.Phylo clade into preorder node records with monotonic dates."""
     nodes: list[dict] = []
@@ -112,9 +113,16 @@ def build_subtree_struct(
             nd["date_mono"] = nd["date"]
             nd["dt"] = 0.0
 
+    # Duration of the hidden stem branch connecting the basal reservoir root to this
+    # cluster's MRCA (0.0 for a single unified tree without a basal polytomy).
+    if basal_root_date is not None:
+        t_stem = max(nodes[0]["date_mono"] - basal_root_date, 0.5)
+    else:
+        t_stem = 0.0
+
     tip_names = [nd["name"] for nd in nodes if nd["is_tip"]]
     cid = tip_clusters.get(tip_names[0], "cluster") if tip_names else "cluster"
-    return {"cid": cid, "nodes": nodes, "n_tips": len(tip_names)}
+    return {"cid": cid, "nodes": nodes, "n_tips": len(tip_names), "t_stem": t_stem}
 
 
 def extract_cluster_subtrees(
@@ -135,13 +143,29 @@ def extract_cluster_subtrees(
         len(root_children) >= 2 and len(distinct_clusters) >= 2
     )
     if has_basal_polytomy:
+        basal_date_raw = bl_nodes.get(tree.root.name, {}).get("numdate")
+        basal_root_date = float(basal_date_raw) if basal_date_raw is not None else None
         subtrees = [
-            build_subtree_struct(ch, bl_nodes, tip_hosts, tip_clusters, min_dt=min_dt)
+            build_subtree_struct(
+                ch,
+                bl_nodes,
+                tip_hosts,
+                tip_clusters,
+                min_dt=min_dt,
+                basal_root_date=basal_root_date,
+            )
             for ch in root_children
         ]
     else:
         subtrees = [
-            build_subtree_struct(tree.root, bl_nodes, tip_hosts, tip_clusters, min_dt=min_dt)
+            build_subtree_struct(
+                tree.root,
+                bl_nodes,
+                tip_hosts,
+                tip_clusters,
+                min_dt=min_dt,
+                basal_root_date=None,
+            )
         ]
     return has_basal_polytomy, subtrees
 
@@ -198,13 +222,30 @@ def mascot_eval(
                 P = np.array([active[k] for k in act_keys], dtype=np.float64)
                 t_now = cur_t
 
+                # Kingman polytomy lineage weights: when m >= 3 active lineages are direct
+                # siblings of the same unresolved polytomy parent, weighting each sibling by
+                # w = 1 / sqrt(m - 1) matches the exact Kingman-expected average number of
+                # uncoalesced pairs (m / 2 instead of m(m - 1) / 2), eliminating quadratic
+                # no-coalescence over-penalization on star polytomies while reducing
+                # identically to w = 1.0 for every binary node (m <= 2).
+                par_counts: dict[int, int] = {}
+                for k in act_keys:
+                    p_idx = nodes[k]["parent"]
+                    par_counts[p_idx] = par_counts.get(p_idx, 0) + 1
+                W = np.array(
+                    [1.0 / math.sqrt(max(par_counts[nodes[k]["parent"]] - 1, 1)) for k in act_keys],
+                    dtype=np.float64,
+                )
+
                 for _ in range(n_steps):
                     # 2nd-order exponential midpoint step (unconditionally positive & O(h^2) accurate):
                     # 1. Half-step predictor for lineage probabilities at t + h/2
-                    k_C0 = float(P[:, 0].sum())
-                    k_H0 = float(P[:, 1].sum())
-                    r_C0 = gamma_C * np.maximum(k_C0 - P[:, 0], 0.0)
-                    r_H0 = gamma_H * np.maximum(k_H0 - P[:, 1], 0.0)
+                    wP0 = W * P[:, 0]
+                    wP1 = W * P[:, 1]
+                    k_C0 = float(wP0.sum())
+                    k_H0 = float(wP1.sum())
+                    r_C0 = gamma_C * W * np.maximum(k_C0 - wP0, 0.0)
+                    r_H0 = gamma_H * W * np.maximum(k_H0 - wP1, 0.0)
                     half_h = 0.5 * h
                     eh00 = np.exp(-r_C0 * half_h)
                     eh11 = np.exp(-(m_back + r_H0) * half_h)
@@ -219,10 +260,12 @@ def mascot_eval(
                     P_mid1 = mid_P1 / mid_norm
 
                     # 2. Evaluate midpoint coalescent field & interval no-coalescence likelihood (Müller et al. 2018, Eq. 2)
-                    k_C = float(P_mid0.sum())
-                    k_H = float(P_mid1.sum())
-                    sum_pC2 = float(np.dot(P_mid0, P_mid0))
-                    sum_pH2 = float(np.dot(P_mid1, P_mid1))
+                    wPm0 = W * P_mid0
+                    wPm1 = W * P_mid1
+                    k_C = float(wPm0.sum())
+                    k_H = float(wPm1.sum())
+                    sum_pC2 = float(np.dot(wPm0, wPm0))
+                    sum_pH2 = float(np.dot(wPm1, wPm1))
                     rate_coal = (
                         0.5 * gamma_C * max(k_C * k_C - sum_pC2, 0.0)
                         + 0.5 * gamma_H * max(k_H * k_H - sum_pH2, 0.0)
@@ -231,8 +274,8 @@ def mascot_eval(
 
                     # 3. Full step h using exact closed-form matrix exponential of upper-triangular
                     #    2x2 midpoint generator A_i = [[-r_C_i, m_back], [0, -(m_back + r_H_i)]]
-                    r_C = gamma_C * np.maximum(k_C - P_mid0, 0.0)
-                    r_H = gamma_H * np.maximum(k_H - P_mid1, 0.0)
+                    r_C = gamma_C * W * np.maximum(k_C - wPm0, 0.0)
+                    r_H = gamma_H * W * np.maximum(k_H - wPm1, 0.0)
                     e00 = np.exp(-r_C * h)
                     e11 = np.exp(-(m_back + r_H) * h)
                     denom = (m_back + r_H) - r_C
@@ -293,10 +336,13 @@ def mascot_eval(
                 if nd["parent"] >= 0:
                     active[u] = cur_v
 
+        t_stem = float(st.get("t_stem", 0.0))
+        p_h2c_stem = 1.0 - math.exp(-m_back * t_stem) if t_stem > 0.0 else 0.0
         if root_camel_prior:
-            if p_back[0, 0] <= 1e-300:
+            root_prob = float(p_back[0, 0] + p_h2c_stem * p_back[0, 1])
+            if root_prob <= 1e-300:
                 return -1e18, {}, {}
-            tree_ll += math.log(float(p_back[0, 0]))
+            tree_ll += math.log(root_prob)
 
         total_ll += tree_ll
 
@@ -325,7 +371,7 @@ def mascot_eval(
                     L[u] = v
 
             up = np.zeros((M, 2), dtype=np.float64)
-            up[0] = np.array([1.0, 0.0]) if root_camel_prior else np.array([0.5, 0.5])
+            up[0] = np.array([1.0, p_h2c_stem]) if root_camel_prior else np.array([0.5, 0.5])
             post_all = np.zeros((M, 2), dtype=np.float64)
             msg_ex: dict[int, np.ndarray] = {}
 
@@ -656,9 +702,12 @@ def main() -> None:
     # Audit within-cluster transitions and collect Camel → Human branch labels
     n_c_to_h = 0
     n_h_to_c = 0
+    cluster_root_human_spillovers = 0
     spillover_events: list[tuple[float, str, str, float, float]] = []
     for st in multi_trees:
         nodes = st["nodes"]
+        if has_basal_polytomy and p_camel_map.get(nodes[0]["name"], 1.0) < 0.5:
+            cluster_root_human_spillovers += 1
         for nd in nodes:
             if nd["parent"] < 0:
                 continue
@@ -691,7 +740,7 @@ def main() -> None:
                 }
             }
 
-    total_spillovers = n_c_to_h + singleton_human_spillovers
+    total_spillovers = n_c_to_h + cluster_root_human_spillovers + singleton_human_spillovers
     print(
         f"Fitted fixed-tree unidirectional MASCOT: "
         f"Ne_Camel={1.0 / gC:.2f} yr (gamma_C={gC:.3f}/yr), "
@@ -702,7 +751,8 @@ def main() -> None:
     )
     print(
         f"Transitions within clusters: Camel→Human={n_c_to_h}, Human→Camel={n_h_to_c} "
-        f"(+ {singleton_human_spillovers} singleton Human = {total_spillovers} total spillovers)",
+        f"(+ {cluster_root_human_spillovers} Human cluster root + {singleton_human_spillovers} singleton Human "
+        f"= {total_spillovers} total spillovers)",
         file=sys.stderr,
     )
 
@@ -722,6 +772,7 @@ def main() -> None:
                 "n_singletons": len(singletons),
                 "n_camel_to_human_within_clusters": n_c_to_h,
                 "n_human_to_camel_within_clusters": n_h_to_c,
+                "n_cluster_root_human_spillovers": cluster_root_human_spillovers,
                 "n_singleton_human_spillovers": singleton_human_spillovers,
                 "n_total_spillovers": total_spillovers,
                 "transitions": jump_timings,
