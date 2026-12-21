@@ -1,6 +1,7 @@
 {
   "title": "Genomic epidemiology of MERS-CoV",
   "maintainers": [
+    {"name": "Trevor Bedford", "url": "https://bedford.io/team/trevor-bedford/"},
     {"name": "the Nextstrain team", "url": "https://nextstrain.org/team"}
   ],
   "data_provenance": [
@@ -14,6 +15,11 @@
     {
       "key": "host",
       "title": "Host",
+      "type": "categorical"
+    },
+    {
+      "key": "cluster",
+      "title": "Non-recombining cluster",
       "type": "categorical"
     },
     {
@@ -72,6 +78,7 @@
   ],
   "filters": [
     "host",
+    "cluster",
     "country",
     "region",
     "division",

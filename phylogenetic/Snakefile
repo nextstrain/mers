@@ -27,7 +27,7 @@ if os.path.exists("config.yaml"):
 
 rule all:
     input:
-        auspice_json = "auspice/mers.json"
+        auspice_json = "auspice/mers.json",
 
 
 include: "rules/config.smk"

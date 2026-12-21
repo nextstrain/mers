@@ -120,3 +120,23 @@ rule traits:
             {params.branch_labels:q} {params.branch_confidence:q} \
             --sampling-bias-correction {params.sampling_bias_correction:q}
         """
+
+
+rule annotate_clusters:
+    """Annotating non-recombining cluster memberships onto phylogeny"""
+    input:
+        tree = "results/tree.nwk",
+        clusters = "results/clusters.tsv",
+    output:
+        node_data = "results/clusters.json",
+    log:
+        "logs/annotate_clusters.txt",
+    shell:
+        r"""
+        exec &> >(tee {log:q})
+
+        python3 {workflow.basedir}/scripts/annotate_clusters.py \
+            --tree {input.tree:q} \
+            --clusters {input.clusters:q} \
+            --output {output.node_data:q}
+        """

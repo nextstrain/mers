@@ -49,3 +49,14 @@ traits:
     - host
     - region
   # branch_confidence [optional] minimum confidence of inferred state changes to be considered as branch labels
+
+clusters:
+  max_long_4g: 0.01
+  max_excess_4g: 0.002
+  max_flat_4g: 0.025
+  min_ci: 0.80
+  min_excess_muts: 10
+  merge_max_pdist: 0.0030
+  merge_min_pval: 0.05
+  tree_builder: "iqtree"
+  coalescent: "const"

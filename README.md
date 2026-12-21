@@ -30,12 +30,11 @@ Or from a local clone of this repository:
                  sequences_url=../ingest/results/sequences.fasta
     nextstrain view .
 
-## Planned modeling improvements
+## Modeling & planned improvements
 
-This initial release builds a single full-genome maximum-likelihood / TreeTime phylogeny (`auspice/mers.json`) with discrete trait analysis (DTA) for both geography (`region`, `country`) and host (`Camel`, `Human`). Two well-known biological features of MERS-CoV are prioritized for future iterations:
+This build partitions full-genome MERS-CoV sequences into non-recombining clusters (`auspice/mers.json`), reconstructs independent maximum-likelihood trees per cluster dated under a shared molecular clock, hides the basal polytomy branches connecting independent clusters, and infers ancestral geography (`region`, `country`) and host (`Camel`, `Human`) via discrete trait analysis (DTA).
 
-1. **Structured coalescent host dynamics ([Dudas et al. 2018](https://bedford.io/pdfs/papers/dudas-mers-structure.pdf)):** MERS-CoV circulates endemically in dromedary camels while humans act largely as transient dead-end hosts driven by repeated zoonotic spillover. Because human outbreaks are densely sampled relative to camel surveillance, symmetric DTA tends to misassign internal backbone nodes to humans and infer spurious `Human → Camel` jumps. Future iterations plan to replace or complement DTA with a structured coalescent model (e.g., MASCOT / BEAST2 integration following [`blab/mers-structure`](https://github.com/blab/mers-structure) and [`nextstrain/mers-beast-tutorial`](https://github.com/nextstrain/mers-beast-tutorial)).
-2. **Recombination:** MERS-CoV undergoes frequent recombination within camel reservoirs. Future work can explore recombination-aware partitioning or screening.
+- **Structured coalescent host dynamics ([Dudas et al. 2018](https://bedford.io/pdfs/papers/dudas-mers-structure.pdf)):** MERS-CoV circulates endemically in dromedary camels while humans act largely as transient dead-end hosts driven by repeated zoonotic spillover. Because human outbreaks are densely sampled relative to camel surveillance, symmetric DTA can still underestimate camel-to-human spillover frequency and infer spurious `Human → Camel` transitions within human-heavy clusters. Future iterations plan to replace or complement DTA with a multi-tree structured coalescent model across the non-recombining clusters (e.g., MASCOT / BEAST2 integration following [`blab/mers-structure`](https://github.com/blab/mers-structure) and [`nextstrain/mers-beast-tutorial`](https://github.com/nextstrain/mers-beast-tutorial)).
 
 ## Documentation
 
